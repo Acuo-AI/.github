@@ -1,0 +1,29 @@
+[tools]
+node = "24.20.0"
+
+[tasks.install]
+run = "npm ci --ignore-scripts --no-audit --no-fund"
+
+[tasks.fmt]
+run = "npx --no-install prettier --check README.md CONTRIBUTING.md profile/README.md profile.test.mjs package.json .github/workflows/ci.yml lefthook.yml"
+
+[tasks.lint]
+run = "git diff --check HEAD && node --check profile.test.mjs"
+
+[tasks.typecheck]
+run = "npx --no-install tsc --noEmit --allowJs --checkJs --strict --target es2022 --module nodenext profile.test.mjs"
+
+[tasks.test]
+run = "node --test profile.test.mjs"
+
+[tasks.build]
+run = 'npx --no-install marked -i profile/README.md -o "${ACUO_OUTPUT:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}}/acuo-profile.html"'
+
+[tasks.check]
+depends = ["fmt", "lint", "typecheck", "test"]
+
+[tasks.ci]
+run = ["mise run install", "mise run check", "mise run build"]
+
+[tasks.security]
+run = ["semgrep scan --config p/default --config p/github-actions --metrics off --error", "npm audit --audit-level=high"]

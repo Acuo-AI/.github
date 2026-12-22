@@ -1,0 +1,11 @@
+{
+  "name": "acuo-profile",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "marked": "17.0.6",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}
