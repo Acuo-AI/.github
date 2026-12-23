@@ -20,8 +20,20 @@ test("Both wordmarks have alt text and render from local PNGs", () => {
   }
 });
 
-test("The product name and artwork both link to Tandem", () => {
-  const url = "https://github.com/DisplacedForest/tandem";
-  assert.ok(html.includes(`<a href="${url}">Tandem</a>`));
-  assert.ok(html.includes(`<a href="${url}"><img src="tandem.png"`));
+test("The Acuo wordmark links to the website", () => {
+  assert.ok(html.includes('<a href="https://acuo.ai/"><img src="acuo.png"'));
+});
+
+const tandem = "https://github.com/Acuo-AI/tandem";
+
+test("The product name and artwork both link directly to Tandem", () => {
+  assert.ok(html.includes(`<a href="${tandem}">Tandem</a>`));
+  assert.ok(html.includes(`<a href="${tandem}"><img src="tandem.png"`));
+});
+
+test("The repository introduction and license point to the current owner", () => {
+  const readme = readFileSync("README.md", "utf8");
+  const license = readFileSync("LICENSE", "utf8");
+  assert.ok(readme.includes(`[Tandem](${tandem})`));
+  assert.ok(license.includes(`${tandem}/blob/main/LICENSE`));
 });
